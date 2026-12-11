@@ -11,9 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FFF6E6; --paper:#FFFDF8; --ink:#241C10; --soft:#463A26; --mute:#6B6455; --line:#E9DCC4;
-  --violet:#4A2673; --red:#FF3B30; --gold:#F5C26B;
-  --s1:#E8442E; --s2:#F0B45A; --s3:#2E7FE8; --s4:#9333EA; --s5:#1F9D6B;
+  /* Creative Camel brand book tokens */
+  --cream:#FFF6E6; --paper:#FFFFFF; --ink:#241C10; --soft:#3A2D1B; --mute:#6B6455; --grey-light:#A79C89; --line:#E9DCC4;
+  --y500:#F7B733; --y600:#F0A415; --y100:#FDECC3; --y50:#FFF3D6; --tag-ink:#8A5B07; --on-ink:#E7DFCB; --heart:#FF3B30;
+  --grad:linear-gradient(135deg,#F7B733,#F0A415);
+  --shadow-sm:0 2px 8px rgba(36,28,16,.06); --shadow-md:0 8px 24px rgba(36,28,16,.10);
+  /* legacy names, now brand values */
+  --violet:var(--ink); --red:var(--grey-light); --gold:var(--y500);
+  --s1:var(--y600); --s2:var(--y600); --s3:var(--y600); --s4:var(--y600); --s5:var(--y600);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -205,7 +210,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   section{padding:72px 0}
   .hero{padding:96px 0 56px}
   .hero .wrap,.why,.explore,.chal,.builder,.who,.certrow{grid-template-columns:1fr}
-  .hero .wrap{gap:36px}
   .wheel{max-width:360px}
   .tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
   .tab{flex:none;padding:12px 14px;font-size:14px}
@@ -223,13 +227,87 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .pile img{width:170px}
   .brand small{display:none}
 }
+
+/* ---------- brand book overrides ---------- */
+em,.serif{color:var(--ink)}
+.kicker{font-size:11px;letter-spacing:.15em;color:var(--grey-light)}
+.kicker i{background:var(--y600)!important}
+.card{border-radius:20px;box-shadow:var(--shadow-sm)}
+.brand{font-size:16px}
+.brand img{height:28px}
+.progress{background:var(--grad)}
+.hero{padding:96px 0 64px}
+.hero .wrap{display:block}
+.heroblock{background:var(--grad);border-radius:40px;padding:56px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.heroblock::before{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.34),rgba(255,255,255,0) 70%);pointer-events:none}
+.heroblock > *{position:relative}
+.hero .kicker{color:var(--soft)}
+.hero h1 em{color:#fff;text-shadow:0 2px 0 rgba(36,28,16,.18)}
+.hero .lede{color:var(--soft)}
+.hero .meta,.hero .meta div{border-color:rgba(36,28,16,.14)}
+.hero .meta dt{color:var(--soft)}
+.jump a{background:#fff;border:0;box-shadow:var(--shadow-sm)}
+.jump a i{background:var(--y600)!important}
+.wheel .center{background:#fff;box-shadow:var(--shadow-md)}
+.pull{font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--ink);border:0;background:var(--y50);border-radius:20px;padding:24px 26px}
+.stats .stat{border-radius:16px}
+.stat b{color:var(--ink)}
+.stat b::after{content:'+';color:var(--y600)}
+.tab .no{background:var(--y600)!important;color:var(--ink)}
+.panel .big{color:var(--ink)!important;opacity:.06;font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:800}
+.panel .q{font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:600;color:var(--soft);font-size:18px}
+.panel .out{background:var(--y50)}
+.panel .out b{color:var(--ink)}
+.brief{background:var(--grad);color:var(--ink);border-radius:26px}
+.brief .kicker{color:var(--soft)}
+.brief h3{font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:800;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+.brief p{color:var(--soft)}
+.steps button{background:rgba(36,28,16,.18)}
+.steps button.on{background:var(--ink)}
+.board .day{color:var(--tag-ink)!important}
+.note{box-shadow:var(--shadow-sm)}
+.btn{box-shadow:var(--shadow-md);font-weight:600}
+.btn.ghost{background:#fff;border-color:#fff}
+.opt{border-radius:16px}
+.opt.on{border-color:var(--ink);background:var(--y50)}
+.ctl label output{color:var(--ink)}
+input[type=range]{accent-color:var(--y600)}
+.chip{background:var(--y50);color:var(--tag-ink)}
+.dayc{border-radius:20px}
+.dayc h4{color:var(--tag-ink)}
+.ai{background:var(--y50);color:var(--tag-ink);border-radius:999px}
+.teams{background:var(--y50);border-radius:20px}
+.teams .t i{background:var(--y600)}
+.invest{border:2px dashed var(--y600);border-radius:20px}
+.out6 .n{font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:800;color:var(--y600)}
+.face{background:var(--y500)}
+.who .role{color:var(--mute)}
+.awards span{background:var(--y50);color:var(--tag-ink)}
+.logos{border-radius:26px}
+.pile{border-radius:26px}
+.quote p{font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:500;font-size:16px;line-height:1.55}
+.photos img{border-radius:26px}
+.certrow li::before{color:var(--ink)}
+.next{background:var(--ink);color:#fff}
+.next h2 em{color:#fff}
+.next .lede{color:var(--on-ink)}
+.next .kicker{color:var(--on-ink)!important}
+.ns{background:rgba(255,255,255,.06);border-radius:20px}
+.ns b{font-family:'Plus Jakarta Sans',sans-serif;font-style:normal;font-weight:800;font-size:15px;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--y600);color:var(--ink)}
+.ns p{color:var(--on-ink)}
+.ctabox{border-radius:26px}
+footer{color:var(--on-ink)}
+footer .heart{color:var(--heart)}
+@media (max-width:900px){
+  .heroblock{grid-template-columns:1fr;padding:32px 22px;border-radius:26px;gap:32px}
+}
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="../assets/img/logo-camel-heart.png" alt=""><span>Creative Camel</span><small id="barFor">· Design thinking proposal</small></a>
+    <a class="brand" href="#top"><img src="../assets/img/logo-camel-face.png" alt=""><span>Creative Camel</span><small id="barFor">· Design thinking proposal</small></a>
     <nav class="nav">
       <a href="#why">Why</a><a href="#method">Method</a><a href="#challenge">Challenge</a><a href="#programme">Programme</a><a href="#who">Who</a><a href="#next">Next steps</a>
     </nav>
@@ -242,8 +320,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
+  <div class="heroblock">
     <div>
-      <div class="kicker">Design Thinking Mentorship</div>
+      <div class="kicker">Design thinking mentorship</div>
       <h1 id="heroTitle">Design thinking<span class="for"><em id="heroFor">for your college</em></span></h1>
       <p class="lede" id="heroLede"></p>
       <dl class="meta">
@@ -259,6 +338,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <svg viewBox="0 0 500 500" id="wheelSvg"></svg>
       <div class="center"><b id="wheelBig">5 stages</b><span id="wheelSmall">Tap a stage to explore</span></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -330,7 +410,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="builder reveal">
       <div class="controls card">
         <div>
-          <label style="font-weight:800;font-size:14px;display:block;margin-bottom:10px">Format</label>
+          <label style="font-weight:700;font-size:14px;display:block;margin-bottom:10px">Format</label>
           <div class="seglist" id="formats"></div>
         </div>
         <div class="ctl"><label><span id="lenLabel">Days</span><output id="lenOut">3</output></label><input type="range" id="len" min="1" max="5" value="3"></div>
@@ -424,7 +504,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- NEXT -->
 <section class="next" id="next">
   <div class="wrap">
-    <div class="kicker" style="color:var(--gold)">Next steps</div>
+    <div class="kicker">Next steps</div>
     <h2 id="ctaTitle"></h2>
     <p class="lede">Three steps from here to a room full of people solving real problems.</p>
     <div class="nsteps">
@@ -439,16 +519,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© <span id="yr"></span> Creative Camel Studio · Designing with a heart</span><span>Made in Bengaluru</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Creative Camel Studio · creativecamel.in</span><span>Made with <span class="heart">♥</span> in Bengaluru</span></div></footer>
 
 <script>
 /* ---------- content ---------- */
 const STAGES = [
-  {k:'Empathise', c:'var(--s1)', hex:'#E8442E', q:'Who are we really solving for?'},
-  {k:'Define',    c:'var(--s2)', hex:'#F0B45A', q:'What is the actual problem?'},
-  {k:'Ideate',    c:'var(--s3)', hex:'#2E7FE8', q:'What could we try?'},
-  {k:'Prototype', c:'var(--s4)', hex:'#9333EA', q:'What is the cheapest way to make it real?'},
-  {k:'Test',      c:'var(--s5)', hex:'#1F9D6B', q:'Does it actually work for people?'}
+  {k:'Empathise', c:'var(--s1)', hex:'#FFFFFF', q:'Who are we really solving for?'},
+  {k:'Define',    c:'var(--s2)', hex:'#FFF6E6', q:'What is the actual problem?'},
+  {k:'Ideate',    c:'var(--s3)', hex:'#FFFFFF', q:'What could we try?'},
+  {k:'Prototype', c:'var(--s4)', hex:'#FFF6E6', q:'What is the cheapest way to make it real?'},
+  {k:'Test',      c:'var(--s5)', hex:'#FDECC3', q:'Does it actually work for people?'}
 ];
 
 const A = {
@@ -604,7 +684,7 @@ $('#mailBtn').href = 'mailto:vijay@creativecamel.in?subject='+encodeURIComponent
     const a0=(-90+i*360/n+gap/2)*Math.PI/180, a1=(-90+(i+1)*360/n-gap/2)*Math.PI/180;
     const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r);
     const am=(a0+a1)/2, [lx,ly]=pt(am,(R+r)/2);
-    html+=`<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${s.k}"><path d="M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 0 0 ${x3},${y3} Z" fill="${s.hex}"/><text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#fff" style="fill:#fff">${s.k}</text></g>`;
+    html+=`<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${s.k}"><path d="M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 0 0 ${x3},${y3} Z" fill="${s.hex}"/><text class="lbl" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#241C10" style="fill:#241C10">${s.k}</text></g>`;
   });
   svg.innerHTML=html;
   svg.querySelectorAll('.seg').forEach(g=>{
@@ -634,7 +714,7 @@ selectStage(0);
 
 /* ---------- challenge stepper ---------- */
 $('#chalBrief').textContent = D.brief; $('#chalWhy').textContent = D.briefWhy;
-let ci=0; const tilts=['-2deg','1.5deg','-1deg','2deg'], cols=['#FCEBDB','#DCEAFB','#F0DFF7','#FFF1C2'];
+let ci=0; const tilts=['-2deg','1.5deg','-1deg','2deg'], cols=['#FFF3D6','#FFFFFF','#FDECC3','#FFF3D6'];
 function chal(i){
   ci=i; const c=D.chal[i];
   $('#chalDots').innerHTML = D.chal.map((_,j)=>`<button aria-label="Step ${j+1}" class="${j<=i?'on':''}" data-j="${j}"></button>`).join('');
